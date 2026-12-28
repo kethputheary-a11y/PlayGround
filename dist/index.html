@@ -1,5 +1,113 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b19"><title>Grand Chaos Miami · Build Status</title>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Grand Chaos Miami</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f3f5ff}body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 72% 10%,#39205a 0,transparent 38%),radial-gradient(ellipse at 15% 80%,#102f42 0,transparent 42%),#090b19}.scene{min-height:100vh;display:grid;place-items:center;padding:32px 20px;position:relative;isolation:isolate}.scene:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(#4bd5fa33 1px,transparent 1px),linear-gradient(90deg,#4bd5fa33 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(transparent,#000 45%,#000)}.card{width:min(760px,100%);padding:clamp(26px,6vw,58px);border:1px solid #a4b6ff38;border-radius:28px;background:#101326dc;box-shadow:0 28px 100px #0008,0 0 80px #f14ca71c;backdrop-filter:blur(16px)}.eyebrow{color:#62e3ed;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}.title{margin:18px 0 10px;font-size:clamp(38px,8vw,76px);line-height:.94;letter-spacing:-.065em}.title span{display:block;color:#fb5cac;text-shadow:0 0 36px #fb5cac55}.sub{color:#b6bfd7;font-size:16px;line-height:1.65;max-width:570px}.status{margin-top:30px;padding:18px 20px;border-radius:16px;border:1px solid #f2b34a55;background:#f2b34a0e}.status strong{display:block;color:#ffd278;font-size:14px;margin-bottom:6px}.status p{margin:0;color:#d4d8e7;font-size:14px;line-height:1.6}.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.pill{padding:8px 12px;border-radius:99px;background:#ffffff0b;border:1px solid #ffffff16;color:#aeb8d3;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.pill b{color:#75f0cb;margin-right:7px}.horizon{position:absolute;bottom:0;width:100%;height:20vh;z-index:-1;background:linear-gradient(transparent,#f14ca70c)}
-</style></head><body><main class="scene"><div class="horizon"></div><article class="card"><div class="eyebrow">Miami · 1986 · Build check</div><h1 class="title">GRAND CHAOS <span>MIAMI</span></h1><p class="sub">The static preview server is online and serving the project build directory.</p><section class="status" role="status"><strong>Game source not found</strong><p>No application entry point or package build was present in the project when this deployment was prepared. Add the game source and rebuild to replace this setup status page with the playable game.</p></section><div class="meta"><span class="pill"><b>●</b>Web server ready</span><span class="pill">Port 3000</span><span class="pill">Static output · dist/</span></div></article></main></body></html>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090a16;font-family:Impact,'Arial Black',sans-serif;color:#fff;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;inset:0;pointer-events:none;text-shadow:2px 2px 0 #111}
+#brand{position:absolute;left:24px;top:20px;font-size:clamp(19px,3vw,38px);font-style:italic;line-height:.82;transform:rotate(-3deg);letter-spacing:-2px;color:#fff}.pink{color:#ff54b2}.cyan{color:#55eaff}
+#stats{position:absolute;right:20px;top:18px;text-align:right;font-family:monospace;font-weight:900;font-size:clamp(14px,2vw,21px)}#cash{color:#70f29a}.wanted{margin-top:7px;color:#ff5b5b;font-size:22px;letter-spacing:3px}#health{width:150px;height:8px;margin:7px 0 0 auto;border:1px solid #ffffff99;background:#111827}#health i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#ff4e72,#ffcf65);transition:width .15s}
+#mission{position:absolute;left:24px;bottom:72px;width:min(390px,calc(100%-48px));padding:12px 14px;border-left:4px solid #55eaff;background:linear-gradient(90deg,#11172bdc,#11172b55);font-family:monospace;font-size:13px;line-height:1.45}#mission b{display:block;font-family:Impact,sans-serif;font-size:20px;color:#ffcf65;margin-bottom:3px}
+#toast{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);font-size:clamp(22px,5vw,52px);text-align:center;opacity:0;transition:.25s;white-space:nowrap}
+#toast.show{opacity:1}#damage{position:absolute;inset:0;border:0 solid #ff3158;pointer-events:none}
+#start,#pause{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#3d255fc9,#090a16f2 62%);z-index:5;text-align:center}#start.hidden,#pause.hidden{display:none}.panel{max-width:760px;padding:28px}.logo{font-size:clamp(48px,10vw,112px);font-style:italic;line-height:.78;letter-spacing:-6px;text-shadow:5px 5px 0 #4a1d69,10px 10px 0 #15152a}.logo span{display:block}.tag{margin:22px 0 18px;color:#55eaff;font-family:monospace;font-size:13px;letter-spacing:5px}.btn{pointer-events:auto;border:2px solid #55eaff;background:#ff54b2;color:#fff;padding:14px 24px;font:900 20px Impact,sans-serif;letter-spacing:2px;box-shadow:5px 5px 0 #3d1c74;cursor:pointer}.controls{margin:18px auto 22px;color:#d4daf3;font-family:monospace;font-size:12px;line-height:1.8}.controls b{color:#70f29a}
+#touch{position:absolute;inset:0;pointer-events:none;display:none}.pad{position:absolute;bottom:22px;width:170px;height:170px;border-radius:50%;pointer-events:auto}.stick{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;background:#ffffff25;border:2px solid #ffffff55}.touchbtn{position:absolute;pointer-events:auto;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#ff54b288;border:2px solid #ffffffaa;font:bold 16px monospace}
+@media(pointer:coarse),(max-width:700px){#touch{display:block}#mission{bottom:174px;left:12px;width:min(280px,70%)}#brand{left:12px;top:12px}#stats{right:12px;top:12px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud"><div id="brand"><span class="pink">GRAND</span><br><span class="cyan">CHAOS MIAMI</span></div><div id="stats"><div id="cash">$000250</div><div id="score">NIGHT 1 · HEAT 0</div><div class="wanted" id="wanted"></div><div id="health" aria-label="Health"><i id="healthFill"></i></div></div><div id="mission"><b>FIRST JOB</b><span id="missionText">Reach the pink marker</span></div><div id="toast"></div><div id="damage"></div></div>
+<div id="start"><div class="panel"><div class="logo"><span class="pink">GRAND</span><span>CHAOS</span><span class="cyan">MIAMI</span></div><div class="tag">1986 · OPEN CITY · ARCADE MAYHEM</div><div class="controls"><b>WASD / ARROWS</b> MOVE · <b>SHIFT</b> SPRINT / BOOST<br><b>E</b> ENTER OR EXIT VEHICLE · <b>F</b> FIRE · <b>P</b> PAUSE</div><button class="btn" id="play">START THE NIGHT</button></div></div>
+<div id="pause" class="hidden"><div class="panel"><div class="logo" style="font-size:70px"><span class="cyan">PAUSED</span></div><button class="btn" id="resume">BACK TO MIAMI</button></div></div>
+<div id="touch"><div class="pad" id="pad" style="left:12px"><div class="stick" id="stick"></div></div><button class="touchbtn" id="action" style="right:24px;bottom:82px">E</button><button class="touchbtn" id="fire" style="right:104px;bottom:24px">FIRE</button><button class="touchbtn" id="boost" style="right:24px;bottom:20px">RUN</button></div>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+let W,H,DPR=1;function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);resize();
+const keys={},touch={x:0,y:0,boost:false,fire:false};let actionPressed=false;addEventListener('keydown',e=>{const key=e.key.toLowerCase();if(key==='e'&&!e.repeat)actionPressed=true;keys[key]=true;if(key==='p'&&!e.repeat)togglePause()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+const world={w:2200,h:2200};
+let state='menu',started=false,last=0,cash=250,heat=0,heatTimer=0,mission=0,missionTime=0,bullets=[],cars=[],peds=[],pickups=[],particles=[],shots=0;
+const player={x:0,y:0,r:13,a:0,vx:0,vy:0,vehicle:null,hp:100};
+function rand(a,b){return a+Math.random()*(b-a)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// Roads and blocks: two major streets and a palm-lined downtown grid.
+const buildings=[];for(let bx=-900;bx<1000;bx+=360)for(let by=-900;by<1000;by+=360){if((bx>-350&&bx<250)||(by>-350&&by<250))continue;const w=rand(170,195),h=rand(170,195);buildings.push({x:bx+180-w/2+rand(-5,5),y:by+180-h/2+rand(-5,5),w,h,c:['#d04d80','#805ab3','#2d91a8','#dc7c58','#4d78af'][Math.floor(rand(0,5))]})}
+const colors=['#ff55b6','#58ddff','#f7cf63','#79e2a8','#e87a74','#dfe7ef'];
+for(let i=0;i<30;i++)cars.push({x:rand(-1000,1000),y:rand(-1000,1000),a:rand(0,Math.PI*2),speed:rand(45,85),c:colors[i%colors.length],police:i===29,w:28,h:15,ai:true});
+for(let i=0;i<55;i++)peds.push({x:rand(-1000,1000),y:rand(-1000,1000),a:rand(0,6.28),speed:rand(8,22),c:colors[i%colors.length],r:7,alive:true});
+for(let i=0;i<14;i++)pickups.push({x:rand(-900,900),y:rand(-900,900),type:i%3===0?'cash':'health',taken:false});
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el.hide);el.hide=setTimeout(()=>el.classList.remove('show'),1800)}
+function togglePause(){if(!started)return;if(state==='playing'){state='paused';document.getElementById('pause').classList.remove('hidden')}else if(state==='paused'){state='playing';document.getElementById('pause').classList.add('hidden');last=performance.now()}}
+function start(){started=true;state='playing';document.getElementById('start').classList.add('hidden');document.getElementById('pause').classList.add('hidden');toast('WELCOME TO MIAMI');last=performance.now();requestAnimationFrame(loop)}
+document.getElementById('play').onclick=start;document.getElementById('resume').onclick=togglePause;
+// Touch joystick
+const pad=document.getElementById('pad'),stick=document.getElementById('stick');let joyId=null;pad.addEventListener('pointerdown',e=>{e.preventDefault();joyId=e.pointerId;pad.setPointerCapture(e.pointerId);joy(e)});pad.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joy(e)});for(const type of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(type,()=>{joyId=null;touch.x=touch.y=0;stick.style.transform='translate(-50%, -50%)'});function joy(e){let r=pad.getBoundingRect?.() || pad.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),m=Math.hypot(dx,dy)||1,s=Math.min(1,m/55);touch.x=dx/m*s;touch.y=dy/m*s;stick.style.transform=`translate(calc(-50% + ${touch.x*42}px), calc(-50% + ${touch.y*42}px))`}
+const bindHold=(id,down,up)=>{const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);down()});for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,up)};bindHold('action',()=>actionPressed=true,()=>{});bindHold('fire',()=>touch.fire=true,()=>touch.fire=false);bindHold('boost',()=>touch.boost=true,()=>touch.boost=false);
+function collideCircle(x,y,r){for(const b of buildings){let cx=clamp(x,b.x,b.x+b.w),cy=clamp(y,b.y,b.y+b.h);if((x-cx)*(x-cx)+(y-cy)*(y-cy)<r*r)return true}return false}
+function update(dt){
+const interact=actionPressed;actionPressed=false;
+let ix=(keys['d']||keys['arrowright']?1:0)-(keys['a']||keys['arrowleft']?1:0)+touch.x,iy=(keys['s']||keys['arrowdown']?1:0)-(keys['w']||keys['arrowup']?1:0)+touch.y;
+if(player.vehicle){let car=player.vehicle,boost=(keys['shift']||touch.boost)?1:0;let steer=ix;car.a+=steer*2.1*dt*(Math.abs(car.speed)/80+.25);car.speed+=(iy*1.5-((iy===0)?.2:0))*260*dt+(boost&&iy>0?300*dt:0);car.speed=clamp(car.speed,-100,250+(boost?80:0));car.x+=Math.cos(car.a)*car.speed*dt;car.y+=Math.sin(car.a)*car.speed*dt;if(collideCircle(car.x,car.y,18)){car.x-=Math.cos(car.a)*car.speed*dt;car.y-=Math.sin(car.a)*car.speed*dt;car.speed*=-.25;heat=Math.max(heat,car.speed>120?1:heat)}player.x=car.x;player.y=car.y;player.a=car.a;
+for(const c of cars){if(c!==car&&Math.hypot(c.x-car.x,c.y-car.y)<34){c.x+=(c.x-car.x)*.08;c.y+=(c.y-car.y)*.08;if(Math.abs(car.speed)>110){heat=Math.max(heat,1);particles.push({x:c.x,y:c.y,n:12,t:1})}}}}
+else{let len=Math.hypot(ix,iy);if(len>1){ix/=len;iy/=len}let run=(keys['shift']||touch.boost)?1.45:1,speed=145*run;player.vx=ix*speed;player.vy=iy*speed;if(len>.1)player.a=Math.atan2(iy,ix);let nx=player.x+player.vx*dt,ny=player.y+player.vy*dt;if(!collideCircle(nx,player.y,11))player.x=nx;if(!collideCircle(player.x,ny,11))player.y=ny;
+if(keys['f']||touch.fire){if(!player.fireCd){player.fireCd=.18;let a=player.a,bx=player.x+Math.cos(a)*18,by=player.y+Math.sin(a)*18;bullets.push({x:bx,y:by,vx:Math.cos(a)*620,vy:Math.sin(a)*620,t:1.2});shots++;heat=Math.max(heat,1)}}}
+if(player.fireCd){player.fireCd-=dt;if(player.fireCd<0)player.fireCd=0}
+player.x=clamp(player.x,-1080,1080);player.y=clamp(player.y,-1080,1080);
+// AI traffic
+for(const c of cars){if(c===player.vehicle||!c.ai)continue;c.x+=Math.cos(c.a)*c.speed*dt;c.y+=Math.sin(c.a)*c.speed*dt;if(Math.abs(c.x)>1050){c.x=-c.x*.9;c.a+=Math.PI}if(Math.abs(c.y)>1050){c.y=-c.y*.9;c.a+=Math.PI}if(collideCircle(c.x,c.y,16)||Math.random()<.004)c.a+=rand(-.7,.7)}
+// Enter or leave a vehicle once per key/touch press.
+if(interact){if(player.vehicle){const c=player.vehicle;if(Math.abs(c.speed)<90){player.vehicle=null;c.ai=true;player.x=c.x+Math.cos(c.a)*35;player.y=c.y+Math.sin(c.a)*35;toast('ON FOOT')}else toast('SLOW DOWN TO EXIT')}else{let nearest=null,dist=48;for(const c of cars){const d=Math.hypot(c.x-player.x,c.y-player.y);if(d<dist){nearest=c;dist=d}}if(nearest){player.vehicle=nearest;nearest.ai=false;player.x=nearest.x;player.y=nearest.y;player.a=nearest.a;toast(nearest.police?'POLICE CRUISER':'VEHICLE JACKED');if(nearest.police)heat=Math.max(heat,2)}}}
+// police/pursuit
+if(heat>0&&!player.vehicle){heatTimer=(heatTimer||0)+dt;if(heatTimer>18){heat--;heatTimer=0}}
+for(const c of cars){if(c.police&&heat>0){let dx=player.x-c.x,dy=player.y-c.y,a=Math.atan2(dy,dx);c.a=a;c.speed=105+heat*25;c.x+=Math.cos(a)*c.speed*dt;c.y+=Math.sin(a)*c.speed*dt;if(Math.hypot(dx,dy)<36){player.hp-=25*dt;document.getElementById('damage').style.borderWidth=clamp((100-player.hp)*.08,2,18)+'px'}}}
+// bullets
+for(let i=bullets.length-1;i>=0;i--){let b=bullets[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.t-=dt;if(collideCircle(b.x,b.y,2)||b.t<=0){bullets.splice(i,1);continue}for(let j=0;j<peds.length;j++){let p=peds[j];if(p.alive&&Math.hypot(p.x-b.x,p.y-b.y)<12){p.alive=false;heat=Math.max(heat,2);cash+=25;bullets.splice(i,1);break}}}
+for(const p of peds){if(p.alive){p.a+=rand(-.3,.3)*dt;p.x+=Math.cos(p.a)*p.speed*dt;p.y+=Math.sin(p.a)*p.speed*dt;if(collideCircle(p.x,p.y,7)||Math.abs(p.x)>1050||Math.abs(p.y)>1050)p.a+=2.4}}
+// pickups
+for(const q of pickups){if(!q.taken&&Math.hypot(q.x-player.x,q.y-player.y)<28){q.taken=true;if(q.type==='cash'){cash+=500;toast('+ $500');shots++}else{player.hp=clamp(player.hp+35,0,100);toast('HEALTH +35')}missionTime=0}}
+// mission
+missionTime+=dt;let target={x:500,y:-500};if(mission===1)target={x:-650,y:650};if(mission===2)target={x:850,y:850};if(Math.hypot(player.x-target.x,player.y-target.y)<42){if(mission===0){mission=1;cash+=750;toast('JOB 1 COMPLETE · +$750')}else if(mission===1){mission=2;cash+=1200;toast('JOB 2 COMPLETE · +$1200')}else if(mission===2){mission=3;cash+=2500;toast('KING OF THE NIGHT · +$2500')}}
+if(player.hp<=0){player.hp=100;cash=Math.max(0,cash-250);player.x=0;player.y=0;player.vehicle=null;heat=0;heatTimer=0;toast('WASTED · $250 BAIL')}
+if(pickups.every(q=>q.taken))for(const q of pickups){q.taken=false}
+document.getElementById('cash').textContent='$'+String(cash).padStart(6,'0');document.getElementById('wanted').textContent='★'.repeat(heat)+'☆'.repeat(Math.max(0,3-heat));document.getElementById('score').textContent='NIGHT 1 · HEAT '+heat;document.getElementById('healthFill').style.width=clamp(player.hp,0,100)+'%';
+let mt=mission===0?'Reach the pink marker':mission===1?'Steal the heat — reach the harbor':mission===2?'Deliver the package at South Beach':'Tonight belongs to you';document.getElementById('missionText').textContent=mt;
+}
+function draw(){ctx.clearRect(0,0,W,H);let camX=player.x,camY=player.y;let sx=W/2-camX,sy=H/2-camY;
+// ocean and grid world
+ctx.fillStyle='#f2a9bd';ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(sx,sy);
+ctx.fillStyle='#45bfc8';ctx.fillRect(-1250,-1250,250,2500);ctx.fillStyle='#8fced0';ctx.fillRect(-1250,-1250,250,2500);
+// beach
+ctx.fillStyle='#f5d58a';ctx.fillRect(-1000,-1080,70,2160);ctx.fillStyle='#9e4c75';ctx.fillRect(-1080,-1080,80,2160);
+// land
+ctx.fillStyle='#63c78a';ctx.fillRect(-1000,-1080,2080,2160);
+// road grid
+ctx.fillStyle='#303342';for(let x=-900;x<=900;x+=360)ctx.fillRect(x-75,-1050,150,2100);for(let y=-900;y<=900;y+=360)ctx.fillRect(-1050,y-75,2100,150);
+ctx.strokeStyle='#fff5';ctx.lineWidth=3;ctx.setLineDash([18,18]);for(let x=-900;x<=900;x+=360){ctx.beginPath();ctx.moveTo(x,-1050);ctx.lineTo(x,1050);ctx.stroke()}for(let y=-900;y<=900;y+=360){ctx.beginPath();ctx.moveTo(-1050,y);ctx.lineTo(1050,y);ctx.stroke()}ctx.setLineDash([]);
+// buildings
+for(const b of buildings){ctx.fillStyle='#1a1a2d';ctx.fillRect(b.x+10,b.y+12,b.w,b.h);ctx.fillStyle=b.c;ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillStyle='#f7d08a44';for(let y=b.y+18;y<b.y+b.h-10;y+=28)for(let x=b.x+18;x<b.x+b.w-10;x+=28){ctx.fillRect(x,y,13,8)}}
+// palms
+ctx.fillStyle='#23796a';for(let x=-930;x<930;x+=180){for(let y of [-980,-820,820,980]){ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fill();ctx.fillStyle='#58b77a';for(let a=0;a<6;a++){ctx.beginPath();ctx.arc(x+Math.cos(a)*17,y+Math.sin(a)*17,9,0,7);ctx.fill()}ctx.fillStyle='#23796a'}}
+// pickups
+for(const q of pickups){if(!q.taken){ctx.save();ctx.translate(q.x,q.y);ctx.fillStyle=q.type==='cash'?'#70f29a':'#ff4f88';ctx.rotate(performance.now()/1000);ctx.fillRect(-10,-10,20,20);ctx.restore();ctx.fillStyle='#fff';ctx.font='bold 11px monospace';ctx.fillText(q.type==='cash'?'$':'+',q.x-3,q.y+4)}}
+// mission marker
+let target=mission===0?{x:500,y:-500}:mission===1?{x:-650,y:650}:mission===2?{x:850,y:850}:null;if(target&&mission<3){ctx.globalAlpha=.65+.25*Math.sin(performance.now()/250);ctx.fillStyle='#ff54b2';ctx.beginPath();ctx.arc(target.x,target.y,32,0,7);ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.arc(target.x,target.y,39,0,7);ctx.stroke()}
+// peds
+for(const p of peds){if(!p.alive)continue;ctx.fillStyle='#1a1a2d';ctx.fillRect(p.x-7,p.y+5,14,5);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,7,0,7);ctx.fill();ctx.fillStyle='#efb695';ctx.beginPath();ctx.arc(p.x,p.y-6,4,0,7);ctx.fill()}
+// cars
+for(const c of cars){ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.a);ctx.fillStyle='#111';ctx.fillRect(-15,-10,30,20);ctx.fillStyle=c.police?'#f2f5ff':c.c;ctx.fillRect(-13,-8,26,16);ctx.fillStyle=c.police?(Math.floor(performance.now()/180)%2?'#ff365d':'#3a74ff'):'#67b4cf';ctx.fillRect(4,-6,7,12);ctx.restore()}
+// player
+ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.a);if(!player.vehicle){ctx.fillStyle='#181b35';ctx.fillRect(-8,-8,16,16);ctx.fillStyle='#ffcf65';ctx.beginPath();ctx.arc(0,-5,5,0,7);ctx.fill();ctx.fillStyle='#1a8b9c';ctx.fillRect(-7,0,14,13)}ctx.restore();
+// bullets
+ctx.fillStyle='#fff59a';for(const b of bullets){ctx.beginPath();ctx.arc(b.x,b.y,3,0,7);ctx.fill()}
+ctx.restore();
+// cinematic horizon tint
+let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8a56b00a');g.addColorStop(.5,'transparent');g.addColorStop(1,'#ff54b017');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+}
+function loop(t){if(state!=='playing'){draw();return requestAnimationFrame(loop)}let dt=Math.min(.033,(t-last)/1000||0);last=t;update(dt);draw();requestAnimationFrame(loop)}
+})();
+</script>
+</body>
+</html>
